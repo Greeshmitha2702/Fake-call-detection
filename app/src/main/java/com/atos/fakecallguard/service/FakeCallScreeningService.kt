@@ -3,6 +3,8 @@ package com.atos.fakecallguard.service
 import android.os.Build
 import android.telecom.Call
 import android.telecom.CallScreeningService
+import android.telecom.Connection
+import android.telecom.TelecomManager
 import com.atos.fakecallguard.data.CallLogRepository
 import com.atos.fakecallguard.data.ContactRepository
 import com.atos.fakecallguard.data.PhoneNumberUtils
@@ -46,20 +48,20 @@ class FakeCallScreeningService : CallScreeningService() {
 
         val verificationFailed = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             callDetails.callerNumberVerificationStatus ==
-                Call.Details.CALLER_NUMBER_VERIFICATION_STATUS_FAILED
+                Connection.VERIFICATION_STATUS_FAILED
         } else {
             false
         }
 
         val verificationNotVerified = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             callDetails.callerNumberVerificationStatus ==
-                Call.Details.CALLER_NUMBER_VERIFICATION_STATUS_NOT_VERIFIED
+                Connection.VERIFICATION_STATUS_NOT_VERIFIED
         } else {
             true
         }
 
         val untrustedPresentation = callDetails.callerDisplayNamePresentation !=
-            Call.Details.PRESENTATION_ALLOWED
+            TelecomManager.PRESENTATION_ALLOWED
 
         val features = CallFeatures(
             incomingNumber = incomingRaw,
